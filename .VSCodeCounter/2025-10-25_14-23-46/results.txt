@@ -1,0 +1,52 @@
+Date : 2025-10-25 14:23:46
+Directory : d:\Codes\Test\Python\flashcard-ai-server
+Total : 17 files,  1166 codes, 479 comments, 326 blanks, all 1971 lines
+
+Languages
++------------------+------------+------------+------------+------------+------------+
+| language         | files      | code       | comment    | blank      | total      |
++------------------+------------+------------+------------+------------+------------+
+| Python           |         14 |        938 |        459 |        249 |      1,646 |
+| Markdown         |          1 |        200 |          0 |         60 |        260 |
+| Docker           |          1 |         18 |         14 |         11 |         43 |
+| pip requirements |          1 |         10 |          6 |          6 |         22 |
++------------------+------------+------------+------------+------------+------------+
+
+Directories
++-------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| path                                                                    | files      | code       | comment    | blank      | total      |
++-------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| .                                                                       |         17 |      1,166 |        479 |        326 |      1,971 |
+| . (Files)                                                               |          3 |        228 |         20 |         77 |        325 |
+| app                                                                     |         14 |        938 |        459 |        249 |      1,646 |
+| app (Files)                                                             |          3 |        173 |         88 |         49 |        310 |
+| app\api                                                                 |          3 |        190 |         76 |         37 |        303 |
+| app\api (Files)                                                         |          1 |          0 |          0 |          1 |          1 |
+| app\api\routes                                                          |          2 |        190 |         76 |         36 |        302 |
+| app\models                                                              |          3 |        115 |         20 |         45 |        180 |
+| app\services                                                            |          5 |        460 |        275 |        118 |        853 |
++-------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+
+Files
++-------------------------------------------------------------------------+------------------+------------+------------+------------+------------+
+| filename                                                                | language         | code       | comment    | blank      | total      |
++-------------------------------------------------------------------------+------------------+------------+------------+------------+------------+
+| d:\Codes\Test\Python\flashcard-ai-server\Dockerfile                     | Docker           |         18 |         14 |         11 |         43 |
+| d:\Codes\Test\Python\flashcard-ai-server\README.md                      | Markdown         |        200 |          0 |         60 |        260 |
+| d:\Codes\Test\Python\flashcard-ai-server\app\__init__.py                | Python           |          0 |          0 |          1 |          1 |
+| d:\Codes\Test\Python\flashcard-ai-server\app\api\__init__.py            | Python           |          0 |          0 |          1 |          1 |
+| d:\Codes\Test\Python\flashcard-ai-server\app\api\routes\__init__.py     | Python           |          0 |          0 |          1 |          1 |
+| d:\Codes\Test\Python\flashcard-ai-server\app\api\routes\generate.py     | Python           |        190 |         76 |         35 |        301 |
+| d:\Codes\Test\Python\flashcard-ai-server\app\config.py                  | Python           |         81 |         42 |         34 |        157 |
+| d:\Codes\Test\Python\flashcard-ai-server\app\main.py                    | Python           |         92 |         46 |         14 |        152 |
+| d:\Codes\Test\Python\flashcard-ai-server\app\models\__init__.py         | Python           |          0 |          0 |          1 |          1 |
+| d:\Codes\Test\Python\flashcard-ai-server\app\models\request.py          | Python           |         58 |         12 |         19 |         89 |
+| d:\Codes\Test\Python\flashcard-ai-server\app\models\response.py         | Python           |         57 |          8 |         25 |         90 |
+| d:\Codes\Test\Python\flashcard-ai-server\app\services\__init__.py       | Python           |          0 |          0 |          1 |          1 |
+| d:\Codes\Test\Python\flashcard-ai-server\app\services\auth_service.py   | Python           |         42 |         68 |         14 |        124 |
+| d:\Codes\Test\Python\flashcard-ai-server\app\services\file_processor.py | Python           |        104 |         86 |         33 |        223 |
+| d:\Codes\Test\Python\flashcard-ai-server\app\services\openai_service.py | Python           |        175 |         68 |         35 |        278 |
+| d:\Codes\Test\Python\flashcard-ai-server\app\services\rate_limiter.py   | Python           |        139 |         53 |         35 |        227 |
+| d:\Codes\Test\Python\flashcard-ai-server\requirements.txt               | pip requirements |         10 |          6 |          6 |         22 |
+| Total                                                                   |                  |      1,166 |        479 |        326 |      1,971 |
++-------------------------------------------------------------------------+------------------+------------+------------+------------+------------+

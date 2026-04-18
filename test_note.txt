@@ -1,0 +1,5 @@
+Photosynthesis is the process by which green plants use sunlight to synthesize nutrients from carbon dioxide and water. It occurs in chloroplasts and produces oxygen as a byproduct.
+
+The light-dependent reactions occur in the thylakoid membranes and convert light energy into chemical energy (ATP and NADPH). The light-independent reactions (Calvin cycle) occur in the stroma and use the ATP and NADPH to convert CO2 into glucose.
+
+Key factors affecting photosynthesis include light intensity, carbon dioxide concentration, temperature, and water availability. Chlorophyll pigments absorb light primarily in the blue and red wavelengths, reflecting green light which is why plants appear green.

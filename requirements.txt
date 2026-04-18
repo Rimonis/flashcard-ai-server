@@ -1,0 +1,23 @@
+# FastAPI and Server
+fastapi==0.115.0
+uvicorn[standard]==0.32.0
+python-multipart==0.0.12
+python-dotenv==1.0.1
+
+# Firebase Admin SDK
+firebase-admin==6.6.0
+
+# OpenAI
+openai==1.54.0
+httpx==0.27.0  # Compatible with OpenAI 1.54.0
+
+# File Processing
+pypdf==5.1.0
+pillow==11.0.0
+pytesseract==0.3.13
+
+# Data Validation
+pydantic==2.9.2
+
+# Python 3.11+ support
+typing-extensions==4.12.2
