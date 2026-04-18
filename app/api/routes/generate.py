@@ -9,9 +9,12 @@ POST /api/generate
 
 import tempfile
 import os
+import logging
 from datetime import datetime, timezone
 from typing import List
 from fastapi import APIRouter, File, UploadFile, Form, Header, HTTPException, status
+
+logger = logging.getLogger(__name__)
 from app.models.request import GenerationSettings
 from app.models.response import (
     GenerateFlashcardsResponse,
@@ -285,15 +288,9 @@ async def generate_flashcards(
         raise
 
     except Exception as e:
-        # Catch-all for unexpected errors
         import traceback
-        import sys
         error_details = traceback.format_exc()
-        print(f"❌ Unexpected error in generate endpoint: {str(e)}", flush=True)
-        print(error_details, flush=True)
-        sys.stderr.write(f"❌ ERROR: {str(e)}\n{error_details}\n")
-        sys.stderr.flush()
-
+        logger.error("❌ Unexpected error in generate endpoint: %s\n%s", str(e), error_details)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Error: {str(e)} | Traceback: {error_details}"
