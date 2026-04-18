@@ -287,21 +287,17 @@ async def generate_flashcards(
     except Exception as e:
         # Catch-all for unexpected errors
         import traceback
+        import sys
         error_details = traceback.format_exc()
-        print(f"❌ Unexpected error in generate endpoint: {str(e)}")
-        print(error_details)
+        print(f"❌ Unexpected error in generate endpoint: {str(e)}", flush=True)
+        print(error_details, flush=True)
+        sys.stderr.write(f"❌ ERROR: {str(e)}\n{error_details}\n")
+        sys.stderr.flush()
 
-        # In debug mode, return detailed error; in production, return generic message
-        if settings.DEBUG:
-            raise HTTPException(
-                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail=f"Debug Error: {str(e)}\n\nTraceback:\n{error_details}"
-            )
-        else:
-            raise HTTPException(
-                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail="An unexpected error occurred. Please try again."
-            )
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Error: {str(e)} | Traceback: {error_details}"
+        )
 
     finally:
         # ============================================================
