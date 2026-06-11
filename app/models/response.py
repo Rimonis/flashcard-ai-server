@@ -81,6 +81,65 @@ class GenerateFlashcardsResponse(BaseModel):
     )
 
 
+class GeneratedQuizQuestion(BaseModel):
+    """A single generated quiz question."""
+
+    question_text: str = Field(
+        ...,
+        max_length=500,
+        description="The question text"
+    )
+
+    question_type: str = Field(
+        ...,
+        description="Question type: multipleChoice or trueFalse"
+    )
+
+    options: Optional[List[str]] = Field(
+        default=None,
+        description="Answer options (4 items for MCQ, null for True/False)"
+    )
+
+    correct_answer: str = Field(
+        ...,
+        description="Correct answer (one of options for MCQ; 'True' or 'False' for T/F)"
+    )
+
+    explanation: str = Field(
+        ...,
+        max_length=1000,
+        description="Explanation justifying the correct answer"
+    )
+
+    difficulty: str = Field(
+        ...,
+        description="Difficulty level: easy, medium, or hard"
+    )
+
+
+class GenerateQuizResponse(BaseModel):
+    """Response model for quiz generation."""
+
+    success: bool = Field(..., description="Whether generation succeeded")
+
+    questions: List[GeneratedQuizQuestion] = Field(
+        default=[],
+        description="Generated quiz questions"
+    )
+
+    count: int = Field(..., description="Number of questions generated")
+
+    rate_limit_info: RateLimitInfo = Field(
+        ...,
+        description="Updated rate limit information"
+    )
+
+    message: Optional[str] = Field(
+        default=None,
+        description="Optional message (warnings, etc.)"
+    )
+
+
 class ErrorResponse(BaseModel):
     """Error response model."""
 

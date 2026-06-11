@@ -13,11 +13,16 @@ Features:
 - CORS support for Flutter web
 """
 
+import sys
+sys.stdout.reconfigure(encoding='utf-8')
+sys.stderr.reconfigure(encoding='utf-8')
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from app.config import settings
 from app.api.routes import generate
+from app.api.routes import quiz
 
 # ============================================================
 # VALIDATE CONFIGURATION ON STARTUP
@@ -65,6 +70,11 @@ app.include_router(
     generate.router,
     prefix="/api",
     tags=["Generation"]
+)
+app.include_router(
+    quiz.router,
+    prefix="/api",
+    tags=["Quiz"]
 )
 
 # ============================================================
@@ -124,6 +134,9 @@ async def startup_event():
     print(f"Firebase Project: {settings.FIREBASE_PROJECT_ID}")
     print(f"Rate Limits: {settings.RATE_LIMIT_DAILY}/day, {settings.RATE_LIMIT_MONTHLY}/month")
     print(f"Server: http://{settings.SERVER_HOST}:{settings.SERVER_PORT}")
+    print("Endpoints:")
+    print(f"  POST /api/generate       - AI flashcard generation")
+    print(f"  POST /api/generate-quiz  - AI quiz question generation")
     print("=" * 80 + "\n")
 
 # ============================================================

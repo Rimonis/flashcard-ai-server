@@ -136,6 +136,14 @@ class Settings:
         "visual",
     }
 
+    # ==================== Quiz Generation ====================
+    # Valid question types for quiz generation
+    VALID_QUESTION_TYPES: set = {"multipleChoice", "trueFalse"}
+
+    # Min and max questions per quiz
+    MIN_QUIZ_QUESTIONS: int = 5
+    MAX_QUIZ_QUESTIONS: int = 20
+
     # ==================== Validation ====================
     def validate(self) -> None:
         """Validate required configuration settings."""
