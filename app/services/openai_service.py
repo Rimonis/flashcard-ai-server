@@ -1,8 +1,8 @@
 # app/services/openai_service.py
 """
-OpenAI GPT-4o integration service for AI flashcard generation.
+Google Gemini integration service for AI flashcard and quiz generation.
 
-Uses GPT-4o to analyze content and generate flashcards with:
+Uses Gemini 2.5 Flash to analyze content and generate flashcards / quiz questions with:
 - Intelligent question/answer extraction
 - Appropriate tag selection
 - Difficulty assessment
@@ -10,21 +10,21 @@ Uses GPT-4o to analyze content and generate flashcards with:
 """
 
 import json
-from openai import AsyncOpenAI, OpenAIError
+from google import genai
+from google.genai import types
 from typing import List, Optional, Dict
 from app.config import settings
 from app.models.response import GeneratedFlashcard, GeneratedQuizQuestion
 
 
 class OpenAIService:
-    """Service for AI flashcard generation using GPT-4o."""
+    """Service for AI generation using Gemini 2.5 Flash (class name kept for import compat)."""
 
     def __init__(self):
-        """Initialize OpenAI client."""
-        self.client = AsyncOpenAI(api_key=settings.OPENAI_API_KEY)
-        self.model = settings.OPENAI_MODEL
-        self.max_tokens = settings.OPENAI_MAX_TOKENS
-        self.temperature = settings.OPENAI_TEMPERATURE
+        """Create Gemini async client."""
+        self._client = genai.Client(api_key=settings.GEMINI_API_KEY)
+        self._model = settings.GEMINI_MODEL
+        self._temperature = settings.GEMINI_TEMPERATURE
 
     async def generate_flashcards(
         self,
@@ -54,31 +54,17 @@ class OpenAIService:
         prompt = self._build_prompt(content, max_cards, difficulty, tags, focus_area)
 
         try:
-            # Call GPT-4o API
-            response = await self.client.chat.completions.create(
-                model=self.model,
-                messages=[
-                    {
-                        "role": "system",
-                        "content": self._get_system_message()
-                    },
-                    {
-                        "role": "user",
-                        "content": prompt
-                    }
-                ],
-                temperature=self.temperature,
-                max_tokens=self.max_tokens,
-                response_format={"type": "json_object"}  # Force JSON output
+            response = await self._client.aio.models.generate_content(
+                model=self._model,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    system_instruction=self._get_system_message(),
+                    temperature=self._temperature,
+                    response_mime_type="application/json",
+                ),
             )
-
-            # Extract response
-            content_text = response.choices[0].message.content
-
-            # Parse JSON
+            content_text = response.text
             parsed_response = json.loads(content_text)
-
-            # Validate and convert to GeneratedFlashcard objects
             flashcards = self._parse_flashcards(parsed_response)
 
             if not flashcards:
@@ -86,8 +72,6 @@ class OpenAIService:
 
             return flashcards
 
-        except OpenAIError as e:
-            raise ValueError(f"OpenAI API error: {str(e)}")
         except json.JSONDecodeError as e:
             raise ValueError(f"Failed to parse AI response as JSON: {str(e)}")
         except Exception as e:
@@ -302,18 +286,16 @@ Available tags:
         )
 
         try:
-            response = await self.client.chat.completions.create(
-                model=self.model,
-                messages=[
-                    {"role": "system", "content": self._get_quiz_system_message()},
-                    {"role": "user", "content": prompt},
-                ],
-                temperature=self.temperature,
-                max_tokens=self.max_tokens,
-                response_format={"type": "json_object"},
+            response = await self._client.aio.models.generate_content(
+                model=self._model,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    system_instruction=self._get_quiz_system_message(),
+                    temperature=self._temperature,
+                    response_mime_type="application/json",
+                ),
             )
-
-            content_text = response.choices[0].message.content
+            content_text = response.text
             parsed_response = json.loads(content_text)
             questions = self._parse_quiz_questions(parsed_response, question_types)
 
@@ -322,8 +304,6 @@ Available tags:
 
             return questions
 
-        except OpenAIError as e:
-            raise ValueError(f"OpenAI API error: {str(e)}")
         except json.JSONDecodeError as e:
             raise ValueError(f"Failed to parse AI response as JSON: {str(e)}")
         except Exception as e:

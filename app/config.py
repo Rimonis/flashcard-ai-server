@@ -35,27 +35,22 @@ class Settings:
         "qvise-flashcard-app"  # TODO: Replace with your actual project ID
     )
 
-    # ==================== OpenAI Configuration ====================
-    # OpenAI API key for GPT-4o
-    # Get from: https://platform.openai.com/api-keys
-    OPENAI_API_KEY: str = os.getenv(
-        "OPENAI_API_KEY",
+    # ==================== Gemini Configuration ====================
+    # Gemini API key for Gemini 2.5 Flash
+    # Get from: https://aistudio.google.com/app/apikey
+    GEMINI_API_KEY: str = os.getenv(
+        "GEMINI_API_KEY",
         ""  # REQUIRED: Must be set via environment variable
     )
 
-    # OpenAI model to use (gpt-4o is cheapest and fastest)
-    OPENAI_MODEL: str = os.getenv(
-        "OPENAI_MODEL",
-        "gpt-4o"
+    # Gemini model to use
+    GEMINI_MODEL: str = os.getenv(
+        "GEMINI_MODEL",
+        "gemini-2.5-flash"
     )
 
-    # Maximum tokens for OpenAI response
-    # ~1,500 tokens for 10 flashcards in JSON format
-    OPENAI_MAX_TOKENS: int = int(os.getenv("OPENAI_MAX_TOKENS", "2000"))
-
     # Temperature for generation (0.0 = deterministic, 1.0 = creative)
-    # Use 0.7 for balanced creativity in flashcard generation
-    OPENAI_TEMPERATURE: float = float(os.getenv("OPENAI_TEMPERATURE", "0.7"))
+    GEMINI_TEMPERATURE: float = float(os.getenv("GEMINI_TEMPERATURE", "0.7"))
 
     # ==================== Rate Limiting Configuration ====================
     # Daily generation limit per user (Premium)
@@ -149,8 +144,8 @@ class Settings:
         """Validate required configuration settings."""
         errors = []
 
-        if not self.OPENAI_API_KEY:
-            errors.append("OPENAI_API_KEY environment variable is required")
+        if not self.GEMINI_API_KEY:
+            errors.append("GEMINI_API_KEY environment variable is required")
 
         if not self.FIREBASE_CREDENTIALS_JSON and not os.path.exists(self.FIREBASE_CREDENTIALS_PATH):
             errors.append(

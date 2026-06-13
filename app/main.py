@@ -2,14 +2,14 @@
 """
 Main FastAPI application for AI Flashcard Generation Server.
 
-This server provides AI-powered flashcard generation using GPT-4o
+This server provides AI-powered flashcard and quiz generation using Gemini 2.5 Flash
 for the Qvise Flutter app (Premium feature only).
 
 Features:
 - Firebase authentication
 - Firestore rate limiting (30/day, 900/month)
 - Multi-file processing (PDF, images, text)
-- GPT-4o flashcard generation
+- Gemini 2.5 Flash flashcard and quiz generation
 - CORS support for Flutter web
 """
 
@@ -33,7 +33,7 @@ try:
 except ValueError as e:
     print(f"❌ Configuration error: {e}")
     print("\nPlease set required environment variables:")
-    print("  - OPENAI_API_KEY")
+    print("  - GEMINI_API_KEY")
     print("  - FIREBASE_CREDENTIALS_PATH")
     print("\nExiting...")
     exit(1)
@@ -44,7 +44,7 @@ except ValueError as e:
 app = FastAPI(
     title="Qvise AI Flashcard Generation Server",
     description=(
-        "AI-powered flashcard generation service using GPT-4o. "
+        "AI-powered flashcard and quiz generation service using Gemini 2.5 Flash. "
         "Premium-only feature with rate limiting."
     ),
     version="1.0.0",
@@ -96,7 +96,7 @@ async def health_check():
     return {
         "status": "healthy",
         "environment": settings.ENVIRONMENT,
-        "openai_model": settings.OPENAI_MODEL,
+        "gemini_model": settings.GEMINI_MODEL,
         "rate_limits": {
             "daily": settings.RATE_LIMIT_DAILY,
             "monthly": settings.RATE_LIMIT_MONTHLY
@@ -130,7 +130,7 @@ async def startup_event():
     print("🚀 Starting Qvise AI Flashcard Generation Server")
     print("=" * 80)
     print(f"Environment: {settings.ENVIRONMENT}")
-    print(f"OpenAI Model: {settings.OPENAI_MODEL}")
+    print(f"Gemini Model: {settings.GEMINI_MODEL}")
     print(f"Firebase Project: {settings.FIREBASE_PROJECT_ID}")
     print(f"Rate Limits: {settings.RATE_LIMIT_DAILY}/day, {settings.RATE_LIMIT_MONTHLY}/month")
     print(f"Server: http://{settings.SERVER_HOST}:{settings.SERVER_PORT}")
